@@ -10,7 +10,7 @@ A difference between two systems on one test set can come from noise: the partic
 
 ## What to report for every main comparison
 
-1. **Mean ± std over 3–5 seeds** for each system. The seeds should cover everything random: initialisation, data order, sampling temperature, and LLM sampling. Say what was varied.
+1. **Mean ± std over 3–5 seeds** for each system. *Current project setting: one run with seed 42 per system (decision of 2026-12-10 in `docs/decisions.md`). Skip this item, state the single-seed limitation in the write-up, and keep items 2 and 3.* The seeds should cover everything random: initialisation, data order, sampling temperature, and LLM sampling. Say what was varied.
 2. **The mean difference with a 95% bootstrap CI.**
 3. **A two-sided paired test p-value,** with the method named.
 4. **When there are several comparisons** (many baselines, many ablations), correct the p-values with Holm-Bonferroni and say so.

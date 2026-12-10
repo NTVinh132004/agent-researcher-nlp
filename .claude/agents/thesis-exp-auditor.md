@@ -25,7 +25,7 @@ You are read-only:
    - Does each run record its config, seed and git SHA?
    - Recompute at least one headline number from saved predictions.
 4. **Variance and significance.**
-   - Are there 3–5 seeds, with mean ± std reported?
+   - Are there 3–5 seeds, with mean ± std reported? If `docs/decisions.md` records a single-seed decision, check instead that every run used that seed and that the thesis states the single-seed limitation.
    - Are system comparisons backed by a paired test (`thesis-significance`)?
    - Is a multiple-comparison correction applied when there are many comparisons?
 5. **LLM-as-judge.** If a judge is used: is it validated against human labels (`thesis-evals-validate-evaluator`), with agreement reported?

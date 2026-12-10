@@ -17,7 +17,7 @@ File điều phối duy nhất là [`CLAUDE.md`](CLAUDE.md). Claude đọc file 
 | 1. Chọn đề tài | `docs/topic-memo.md`, tuyên bố tính mới kèm danh sách tìm kiếm, pilot, ý kiến GVHD | `thesis-orc-brainstorming`, `research-desk:llm-council`, `research-desk:decision-matrix` |
 | 2. Tổng quan tài liệu | Log tìm kiếm, mỗi mục `refs.bib` được kiểm hai lần, chọn baseline có lý do | subagent `thesis-lit-scout`, `research-desk:research-litnote`, `research-desk:related-work` |
 | 3. Đề cương | Giả thuyết kiểm chứng được, khai báo trước baseline, seed, phép kiểm định, compute; đóng băng `eval/` và `data/splits/` | `thesis-checklist`, `thesis-evals-*`, `thesis-significance` |
-| 4. Thí nghiệm | 3–5 seed, mean ± std, kiểm định theo cặp, bảng sinh từ `exp/runs/`, auditor duyệt | `thesis-orc-*`, `thesis-vi-nlp`, subagent `thesis-exp-auditor` |
+| 4. Thí nghiệm | Seed 42, mỗi cấu hình chạy một lần (quyết định tạm thời), kiểm định theo cặp, bảng sinh từ `exp/runs/`, auditor duyệt | `thesis-orc-*`, `thesis-vi-nlp`, subagent `thesis-exp-auditor` |
 | 5. Viết | Mỗi chương qua `citation-check`, có mục Limitations, có bản nháp khai báo dùng AI | `thesis-orc-ml-paper-writing`, `thesis-latex-*` |
 | 6. Phản biện | Bảng claim–evidence không còn dòng "unsupported" | subagent `thesis-chapter-reviewer`, `research-desk:paper-critique` |
 | 7. Bảo vệ | Kiểm trích dẫn lần cuối, gói tái lập đã thử từ bản clone sạch | `anthropic-skills:pptx` |
@@ -66,12 +66,12 @@ Hook này chặn sơ suất, không chặn người cố tình lách luật. Nó
 
 ```bash
 python3 .claude/skills/thesis-significance/scripts/paired_test.py \
-  --a exp/runs/bm25/seed1.jsonl --b exp/runs/hybrid/seed1.jsonl --metric f1
+  --a exp/runs/bm25/seed42.jsonl --b exp/runs/hybrid/seed42.jsonl --metric f1
 ```
 
 Mỗi dòng JSONL có dạng `{"id": "q17", "f1": 0.83, "em": 1.0}`. Script trả về điểm trung bình hai hệ, chênh lệch, khoảng tin cậy 95% và p-value (approximate randomization hoặc paired bootstrap). Lệnh `paired_test.py holm 0.01 0.04 0.03` hiệu chỉnh Holm–Bonferroni khi so sánh nhiều cặp.
 
-Script đã được kiểm trên dữ liệu tổng hợp: p-value khớp McNemar exact với metric nhị phân, và tỉ lệ bác bỏ dưới H0 là khoảng 5% như mong đợi. Phần gộp nhiều seed (`aggregate_seeds()`) cố ý để trống cho bạn chọn cách gộp.
+Script đã được kiểm trên dữ liệu tổng hợp: p-value khớp McNemar exact với metric nhị phân, và tỉ lệ bác bỏ dưới H0 là khoảng 5% như mong đợi. Hiện workspace chạy một seed (42) cho mỗi hệ, nên phần gộp nhiều seed (`aggregate_seeds()`) chưa dùng tới. Nếu sau này chạy nhiều seed, cần chọn cách gộp trước.
 
 ## Kiểm tra tài liệu tham khảo hai lớp
 

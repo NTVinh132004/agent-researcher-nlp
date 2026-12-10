@@ -47,6 +47,8 @@ def aggregate_seeds(scores_by_seed):
     """
     if len(scores_by_seed) == 1:
         return scores_by_seed[0]
+    # Current project decision (docs/decisions.md, 2026-12-10): one run per system,
+    # seed 42, so this branch is not used yet. If multi-seed runs are added later:
     # TODO(user): decide how several seeds become one paired sample.
     # Options and trade-offs:
     #  (a) mean over seeds per example: one row per example, seeds treated as noise
@@ -57,8 +59,8 @@ def aggregate_seeds(scores_by_seed):
     #  (c) refuse to combine and run one test per seed, then report all of them.
     # Implement your choice in 5-10 lines and return {example_id: score}.
     raise NotImplementedError(
-        "Several seeds given: choose how to aggregate them in aggregate_seeds() "
-        "(see the TODO), or pass one file per system."
+        "Several seed files given, but the project runs one seed (42) per system "
+        "(docs/decisions.md). Pass one file per system, or implement aggregate_seeds() first."
     )
 
 
@@ -130,7 +132,7 @@ def main(argv=None):
     ap.add_argument("--metric", required=True)
     ap.add_argument("--method", choices=["permutation", "bootstrap"], default="permutation")
     ap.add_argument("--n", type=int, default=10000, help="number of resamples")
-    ap.add_argument("--seed", type=int, default=12345, help="RNG seed, for a reproducible p-value")
+    ap.add_argument("--seed", type=int, default=42, help="RNG seed, for a reproducible p-value")
     args = ap.parse_args(argv)
 
     a = aggregate_seeds([load_scores(p, args.metric) for p in args.a])

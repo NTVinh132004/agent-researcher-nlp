@@ -36,6 +36,11 @@ This repo is the research workspace for a CS master's thesis on NLP, LLM and RAG
 | Architecture decisions, tests, debugging | `engineering:architecture`, `engineering:testing-strategy`, `engineering:debug` |
 | Word/PDF/slides for the faculty or the defence | `anthropic-skills:docx`, `anthropic-skills:pdf`, `anthropic-skills:pptx` |
 
+## Experiment defaults
+
+- **Seed 42, one run per configuration** (decision of 2026-12-10 in `docs/decisions.md`). Set it everywhere randomness enters: Python `random`, NumPy, PyTorch, `transformers.set_seed`, data shuffling, and the LLM sampling seed where the API supports one. Record it in each `exp/runs/<run-id>/` config.
+- Single-seed results are allowed under this decision; do not flag them as a gate failure. Still run the paired example-level test for main comparisons, and keep the single-seed limitation in the thesis.
+
 ## Folder layout
 
 | Path | Contents |
