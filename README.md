@@ -73,6 +73,16 @@ Mỗi dòng JSONL có dạng `{"id": "q17", "f1": 0.83, "em": 1.0}`. Script tr�
 
 Script đã được kiểm trên dữ liệu tổng hợp: p-value khớp McNemar exact với metric nhị phân, và tỉ lệ bác bỏ dưới H0 là khoảng 5% như mong đợi. Phần gộp nhiều seed (`aggregate_seeds()`) cố ý để trống cho bạn chọn cách gộp.
 
+## Kiểm tra tài liệu tham khảo hai lớp
+
+Lớp 1 là `research-desk:citation-check`, đối chiếu với OpenAlex và arXiv. Lớp 2 là `bibverify`, đối chiếu thêm Crossref và Semantic Scholar, so từng trường để bắt các tham chiếu "ghép" (tên bài có thật nhưng sai tác giả hoặc năm):
+
+```bash
+bibverify check refs/refs.bib -c refs/bibverify.json --dry-run
+```
+
+`--dry-run` không ghi file nào. Kết quả "ambiguous" nghĩa là bạn tự quyết, không cho tool tự sửa. `refs/bibverify.json` chỉ bật các nguồn hợp với NLP. DBLP bị tắt vì dblp.org chặn client tự động; PubMed và các nguồn y sinh cũng bị tắt.
+
 ## Skill bên thứ ba
 
 16 skill vendor từ ba repo, mỗi repo ghim ở một commit, có tiền tố `thesis-` và kèm LICENSE:
@@ -91,7 +101,8 @@ Chi tiết commit, phần đã sửa và cách cập nhật nằm ở [`.claude/
 - **arXiv MCP:** thêm `blazickjp/arxiv-mcp-server` trên claude.ai nếu muốn đọc bài theo section. Nếu không, research-desk vẫn tra được arXiv và OpenAlex.
 - **Theo dõi thí nghiệm:** chọn W&B hoặc Trackio. Chưa có skill nào được vendor cho phần này.
 - **Zotero:** cài Better BibTeX trên máy và cho nó tự xuất vào `refs/refs.bib`.
-- **Khóa API:** khóa OpenAlex và Semantic Scholar được lưu thành network secret của môi trường cloud khi Claude hỏi. Không bao giờ dán khóa vào chat hay commit vào repo, vì repo này public.
+- **Khóa API:** khi chưa có khóa, Semantic Scholar hay trả lỗi 429 (quá giới hạn), nên nên xin một khóa miễn phí. Khóa OpenAlex và Semantic Scholar được lưu thành network secret của môi trường cloud qua form bảo mật khi Claude hỏi. Không bao giờ dán khóa vào chat hay commit vào repo, vì repo này public.
+- **Môi trường cloud:** repo này dùng chung môi trường `stepfinder-reimpl` với repo StepFinder. Môi trường cho phép arXiv, OpenAlex, Semantic Scholar, Crossref và Hugging Face; setup script cài `bibverify`.
 - **GPU:** phiên cloud không có GPU. Job nặng chạy trên Kaggle hoặc GPU bạn chỉ định.
 
 ## Bảo mật

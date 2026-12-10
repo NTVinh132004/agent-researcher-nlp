@@ -1,0 +1,20 @@
+{
+  "language": "EN",
+  "output_dir": "bibverify-output",
+  "user_info": {"email": "research@example.com", "app_name": "Bibverify"},
+  "platforms": {
+    "crossref": {"enabled": true, "priority": 1, "use_polite_pool": true},
+    "openalex": {"enabled": true, "priority": 2, "api_key": ""},
+    "semantic_scholar": {"enabled": true, "priority": 3, "api_key": ""},
+    "dblp": {"enabled": false},
+    "arxiv": {"enabled": true, "priority": 4},
+    "pubmed": {"enabled": false},
+    "europe_pmc": {"enabled": false},
+    "biorxiv": {"enabled": false},
+    "core": {"enabled": false},
+    "unpaywall": {"enabled": false},
+    "base": {"enabled": false},
+    "google_scholar": {"enabled": false}
+  },
+  "query_settings": {"delay_between_requests": 1.0, "cache_path": ".bibverify-cache.sqlite3"}
+}

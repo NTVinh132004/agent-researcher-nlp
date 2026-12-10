@@ -23,6 +23,7 @@ This repo is the research workspace for a CS master's thesis on NLP, LLM and RAG
 | Note one paper / compare 2–5 papers | `research-desk:research-litnote` / `research-desk:paper-compare` |
 | Draft Chapter 2 from collected sources | `research-desk:related-work` (no citations beyond `refs/refs.bib`) |
 | Check references are real and support the sentence | `research-desk:citation-check` |
+| Second, independent check of `refs/refs.bib` (Crossref, OpenAlex, Semantic Scholar, arXiv) | `bibverify check refs/refs.bib -c refs/bibverify.json --dry-run`; "ambiguous" means a human decides, never auto-apply |
 | RAG components: FAISS, Chroma, Qdrant, Sentence Transformers | `thesis-orc-faiss`, `thesis-orc-chroma`, `thesis-orc-qdrant`, `thesis-orc-sentence-transformers` |
 | Prompt pipelines / LLM benchmarks | `thesis-orc-dspy` / `thesis-orc-lm-eval` |
 | Evaluate RAG, error analysis, LLM-as-judge | `thesis-evals-evaluate-rag`, `thesis-evals-error-discovery`, `thesis-evals-write-judge-prompt`, `thesis-evals-validate-evaluator`, `thesis-evals-eval-audit` |
@@ -51,4 +52,5 @@ This repo is the research workspace for a CS master's thesis on NLP, LLM and RAG
 
 - Cloud sessions have no GPU. Heavy runs go to Kaggle (Kaggle CLI with `KAGGLE_API_TOKEN` stored as a network secret for `api.kaggle.com`) or another GPU the user names.
 - Network is allowlisted. If a lookup is refused by the proxy, report the blocked host instead of working around it.
+- Cloud environment `stepfinder-reimpl` (shared with the StepFinder repo) allows arxiv.org, export.arxiv.org, api.openalex.org, api.semanticscholar.org, api.crossref.org and huggingface.co; its setup script installs `bibverify`. dblp.org serves a bot challenge, so it is not used. Semantic Scholar without a key often answers 429; treat that as "unchecked", not as "not found".
 - Never put API keys in the repo. Credentials live as network secrets of the cloud environment.

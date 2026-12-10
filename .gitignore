@@ -20,3 +20,6 @@ thesis/**/*.fdb_latexmk
 thesis/**/*.fls
 thesis/**/*.synctex.gz
 thesis/**/*.xdv
+# bibverify outputs and cache (see refs/bibverify.json)
+refs/bibverify-output/
+refs/.bibverify-cache.sqlite3
