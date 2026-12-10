@@ -1,0 +1,168 @@
+[
+  {
+    "name": "thesis-orc-brainstorming",
+    "upstream_name": "brainstorming-research-ideas",
+    "repo": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "21-research-ideation/brainstorming-research-ideas",
+    "license": "MIT",
+    "dropped": []
+  },
+  {
+    "name": "thesis-orc-ml-paper-writing",
+    "upstream_name": "ml-paper-writing",
+    "repo": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "20-ml-paper-writing/ml-paper-writing",
+    "license": "MIT",
+    "dropped": [
+      "templates/aaai2026",
+      "templates/colm2025",
+      "templates/iclr2026",
+      "templates/icml2026",
+      "templates/neurips2025"
+    ]
+  },
+  {
+    "name": "thesis-orc-faiss",
+    "upstream_name": "faiss",
+    "repo": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "15-rag/faiss",
+    "license": "MIT",
+    "dropped": []
+  },
+  {
+    "name": "thesis-orc-chroma",
+    "upstream_name": "chroma",
+    "repo": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "15-rag/chroma",
+    "license": "MIT",
+    "dropped": []
+  },
+  {
+    "name": "thesis-orc-qdrant",
+    "upstream_name": "qdrant-vector-search",
+    "repo": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "15-rag/qdrant",
+    "license": "MIT",
+    "dropped": []
+  },
+  {
+    "name": "thesis-orc-sentence-transformers",
+    "upstream_name": "sentence-transformers",
+    "repo": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "15-rag/sentence-transformers",
+    "license": "MIT",
+    "dropped": []
+  },
+  {
+    "name": "thesis-orc-lm-eval",
+    "upstream_name": "evaluating-llms-harness",
+    "repo": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "11-evaluation/lm-evaluation-harness",
+    "license": "MIT",
+    "dropped": []
+  },
+  {
+    "name": "thesis-orc-dspy",
+    "upstream_name": "dspy",
+    "repo": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "16-prompt-engineering/dspy",
+    "license": "MIT",
+    "dropped": []
+  },
+  {
+    "name": "thesis-evals-evaluate-rag",
+    "upstream_name": "evaluate-rag",
+    "repo": "https://github.com/ai-evals-course/evals-skills",
+    "commit": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb",
+    "path": "skills/evaluate-rag",
+    "license": "Apache-2.0",
+    "dropped": [
+      "agents"
+    ]
+  },
+  {
+    "name": "thesis-evals-error-discovery",
+    "upstream_name": "error-discovery",
+    "repo": "https://github.com/ai-evals-course/evals-skills",
+    "commit": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb",
+    "path": "skills/error-discovery",
+    "license": "Apache-2.0",
+    "dropped": [
+      "agents"
+    ]
+  },
+  {
+    "name": "thesis-evals-validate-evaluator",
+    "upstream_name": "validate-evaluator",
+    "repo": "https://github.com/ai-evals-course/evals-skills",
+    "commit": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb",
+    "path": "skills/validate-evaluator",
+    "license": "Apache-2.0",
+    "dropped": [
+      "agents"
+    ]
+  },
+  {
+    "name": "thesis-evals-eval-audit",
+    "upstream_name": "eval-audit",
+    "repo": "https://github.com/ai-evals-course/evals-skills",
+    "commit": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb",
+    "path": "skills/eval-audit",
+    "license": "Apache-2.0",
+    "dropped": [
+      "agents"
+    ]
+  },
+  {
+    "name": "thesis-evals-write-judge-prompt",
+    "upstream_name": "write-judge-prompt",
+    "repo": "https://github.com/ai-evals-course/evals-skills",
+    "commit": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb",
+    "path": "skills/write-judge-prompt",
+    "license": "Apache-2.0",
+    "dropped": [
+      "agents"
+    ]
+  },
+  {
+    "name": "thesis-latex-rescue",
+    "upstream_name": "latex-rescue",
+    "repo": "https://github.com/Calix-L/awesome-latex-skills",
+    "commit": "7c29d3cd47d58aee62a271625eb7a79940030732",
+    "path": "latex-rescue",
+    "license": "MIT",
+    "dropped": [
+      "agents"
+    ]
+  },
+  {
+    "name": "thesis-latex-polish",
+    "upstream_name": "latex-polish",
+    "repo": "https://github.com/Calix-L/awesome-latex-skills",
+    "commit": "7c29d3cd47d58aee62a271625eb7a79940030732",
+    "path": "latex-polish",
+    "license": "MIT",
+    "dropped": [
+      "agents"
+    ]
+  },
+  {
+    "name": "thesis-latex-fmt",
+    "upstream_name": "latex-fmt",
+    "repo": "https://github.com/Calix-L/awesome-latex-skills",
+    "commit": "7c29d3cd47d58aee62a271625eb7a79940030732",
+    "path": "latex-fmt",
+    "license": "MIT",
+    "dropped": [
+      "agents"
+    ]
+  }
+]
