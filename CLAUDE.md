@@ -50,7 +50,7 @@ This repo is the research workspace for a CS master's thesis on NLP, LLM and RAG
 
 ## Environment notes
 
-- Cloud sessions have no GPU. Heavy runs go to Kaggle (Kaggle CLI with `KAGGLE_API_TOKEN` stored as a network secret for `api.kaggle.com`) or another GPU the user names.
+- Cloud sessions have no GPU. Heavy runs go to Kaggle or another GPU the user names. This environment holds no Kaggle key yet: when a run needs it, ask for the token as a network secret for `api.kaggle.com` (never in chat).
 - Network is allowlisted. If a lookup is refused by the proxy, report the blocked host instead of working around it.
-- Cloud environment `stepfinder-reimpl` (shared with the StepFinder repo) allows arxiv.org, export.arxiv.org, api.openalex.org, api.semanticscholar.org, api.crossref.org and huggingface.co; its setup script installs `bibverify`. dblp.org serves a bot challenge, so it is not used. Semantic Scholar without a key often answers 429; treat that as "unchecked", not as "not found".
+- Cloud environment `agent-researcher-nlp` (this repo only; StepFinder work lives in its own session and environment) allows arxiv.org, export.arxiv.org, api.openalex.org, api.semanticscholar.org, and api.crossref.org; its setup script installs `bibverify`. dblp.org serves a bot challenge, so it is not used. Semantic Scholar without a key often answers 429; treat that as "unchecked", not as "not found".
 - Never put API keys in the repo. Credentials live as network secrets of the cloud environment.

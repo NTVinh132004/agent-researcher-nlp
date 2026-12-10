@@ -102,7 +102,7 @@ Chi tiết commit, phần đã sửa và cách cập nhật nằm ở [`.claude/
 - **Theo dõi thí nghiệm:** chọn W&B hoặc Trackio. Chưa có skill nào được vendor cho phần này.
 - **Zotero:** cài Better BibTeX trên máy và cho nó tự xuất vào `refs/refs.bib`.
 - **Khóa API:** khi chưa có khóa, Semantic Scholar hay trả lỗi 429 (quá giới hạn), nên nên xin một khóa miễn phí. Khóa OpenAlex và Semantic Scholar được lưu thành network secret của môi trường cloud qua form bảo mật khi Claude hỏi. Không bao giờ dán khóa vào chat hay commit vào repo, vì repo này public.
-- **Môi trường cloud:** repo này dùng chung môi trường `stepfinder-reimpl` với repo StepFinder. Môi trường cho phép arXiv, OpenAlex, Semantic Scholar, Crossref và Hugging Face; setup script cài `bibverify`.
+- **Môi trường cloud:** repo này có môi trường riêng `agent-researcher-nlp`, cho phép arXiv, OpenAlex, Semantic Scholar và Crossref; setup script cài `bibverify`. Muốn dùng Hugging Face hay Kaggle thì thêm host và khóa vào môi trường này khi cần.
 - **GPU:** phiên cloud không có GPU. Job nặng chạy trên Kaggle hoặc GPU bạn chỉ định.
 
 ## Bảo mật
