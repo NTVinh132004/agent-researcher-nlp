@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.key
+kaggle.json
+# Large or licensed data stays out of the repo; keep only small split files and run metrics.
+data/raw/
+exp/runs/**/checkpoints/
+*.ckpt
+*.safetensors
+# LaTeX build output
+thesis/**/*.aux
+thesis/**/*.log
+thesis/**/*.out
+thesis/**/*.toc
+thesis/**/*.bbl
+thesis/**/*.blg
+thesis/**/*.fdb_latexmk
+thesis/**/*.fls
+thesis/**/*.synctex.gz
+thesis/**/*.xdv

@@ -1,0 +1,25 @@
+{
+  "enabledPlugins": {
+    "research-superpowers@synced": false,
+    "learning-framework@synced": false,
+    "product-management@synced": false
+  },
+  "skillOverrides": {
+    "thesis-orc-chroma": "name-only",
+    "thesis-orc-qdrant": "name-only",
+    "thesis-latex-fmt": "name-only"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_frozen.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
