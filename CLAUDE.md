@@ -57,5 +57,11 @@ This repo is the research workspace for a CS master's thesis on NLP, LLM and RAG
 
 - Cloud sessions have no GPU. Heavy runs go to Kaggle or another GPU the user names. This environment holds no Kaggle key yet: when a run needs it, ask for the token as a network secret for `api.kaggle.com` (never in chat).
 - Network is allowlisted. If a lookup is refused by the proxy, report the blocked host instead of working around it.
-- Cloud environment `agent-researcher-nlp` (this repo only; StepFinder work lives in its own session and environment) allows arxiv.org, export.arxiv.org, api.openalex.org, api.semanticscholar.org, and api.crossref.org; its setup script installs `bibverify`. dblp.org serves a bot challenge, so it is not used. Semantic Scholar without a key often answers 429; treat that as "unchecked", not as "not found".
+- The cloud environment of the repo that runs this agent (`agent-researcher-nlp` for the agent repo itself; StepFinder work lives in its own session and environment) should allow arxiv.org, export.arxiv.org, api.openalex.org, api.semanticscholar.org, and api.crossref.org, and its setup script should install `bibverify`. dblp.org serves a bot challenge, so it is not used. Semantic Scholar without a key often answers 429; treat that as "unchecked", not as "not found".
 - Never put API keys in the repo. Credentials live as network secrets of the cloud environment.
+
+## Agent version
+
+This setup is versioned. In the agent repo (`agent-researcher-nlp`) the version is in `VERSION` and the history in `CHANGELOG.md`. In a repo where the agent is installed, the copies are `.claude/agent/VERSION`, `.claude/agent/CHANGELOG.md` and `.claude/agent/manifest.json` (version, commit, install date, managed files); never edit `.claude/agent/`, `.claude/skills/`, `.claude/agents/` or `.claude/hooks/` there by hand.
+
+At the start of a session in an installed repo, compare the installed version with the latest one (`python3 <agent-repo>/scripts/install_agent.py . --check` when the agent repo is in the session, otherwise `curl -fsS https://raw.githubusercontent.com/NTVinh132004/agent-researcher-nlp/main/VERSION`). If it is newer, read the CHANGELOG entries between the two versions, tell the user in a few lines what changed for them, and offer to update with `install_agent.py`. Do not update without the user's go-ahead.
