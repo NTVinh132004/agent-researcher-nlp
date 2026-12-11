@@ -10,6 +10,21 @@ File điều phối duy nhất là [`CLAUDE.md`](CLAUDE.md). Claude đọc file 
 2. Gõ `/thesis-workflow`. Skill này đọc trạng thái repo, cho biết bạn đang ở giai đoạn nào, cái gì chặn cổng ra, và 1–3 việc cụ thể tiếp theo.
 3. Cứ hỏi bằng tiếng Việt như bình thường. Bảng định tuyến trong `CLAUDE.md` chọn skill phù hợp, nên bạn không cần nhớ tên skill.
 
+## Dùng agent ở repo khác (ví dụ `lvts-research`)
+
+Repo này vừa là workspace vừa là nơi phát triển agent. Một repo khác dùng agent bằng cách cài bản sao vào `.claude/` của nó:
+
+```bash
+# Từ thư mục repo dùng agent, khi cả hai repo nằm cạnh nhau
+python3 ../agent-researcher-nlp/scripts/install_agent.py . --dry-run   # xem trước
+python3 ../agent-researcher-nlp/scripts/install_agent.py .             # cài hoặc cập nhật
+python3 ../agent-researcher-nlp/scripts/install_agent.py . --check     # so phiên bản
+```
+
+Installer chép skill, subagent, hook; đặt orchestrator ở `.claude/agent/CLAUDE.md` và thêm dòng `@.claude/agent/CLAUDE.md` vào `CLAUDE.md` của repo đích (phần còn lại của file đó là ghi chú riêng của dự án); gộp `.claude/settings.json` và `.gitignore`; tạo khung thư mục nếu chưa có. Danh sách file do agent quản lý nằm ở `.claude/agent/manifest.json`. File dự án tự tạo không bị ghi đè.
+
+Phiên bản nằm ở [`VERSION`](VERSION), thay đổi từng bản ở [`CHANGELOG.md`](CHANGELOG.md). Đầu mỗi phiên ở repo dùng agent, Claude so bản đã cài với bản mới nhất, tóm tắt phần mới và hỏi trước khi cập nhật. Quy trình ra bản mới: [`RELEASING.md`](RELEASING.md).
+
 ## Bảy giai đoạn
 
 | Giai đoạn | Cổng ra (tóm tắt) | Skill chính |
