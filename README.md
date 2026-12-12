@@ -108,7 +108,7 @@ bibverify check refs/refs.bib -c refs/bibverify.json --dry-run
 | ai-evals-course/evals-skills | Apache-2.0 | `thesis-evals-evaluate-rag`, `-error-discovery`, `-validate-evaluator`, `-eval-audit`, `-write-judge-prompt` |
 | Calix-L/awesome-latex-skills | MIT | `thesis-latex-rescue`, `-polish`, `-fmt` |
 
-Chi tiết commit, phần đã sửa và cách cập nhật nằm ở [`.claude/skills/VENDORED.md`](.claude/skills/VENDORED.md); giấy phép ở [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Các plugin đồng bộ từ claude.ai (research-desk, research-integrity, engineering, anthropic-skills) không nằm trong repo.
+Chi tiết commit, phần đã sửa và cách cập nhật nằm ở [`.claude/skills/VENDORED.md`](.claude/skills/VENDORED.md); giấy phép ở [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Các plugin đồng bộ từ claude.ai (research-desk, research-integrity, engineering, anthropic-skills) không nằm trong repo. Danh sách đầy đủ mọi repo đã dùng, đã cân nhắc hoặc cố ý bỏ, kèm lý do, nằm ở [`docs/agent-sources.md`](docs/agent-sources.md).
 
 ## Việc chỉ bạn làm được
 
