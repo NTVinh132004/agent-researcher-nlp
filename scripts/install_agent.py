@@ -57,6 +57,7 @@ MANAGED_FILES = {
 SCAFFOLD = [
     "docs/decisions.md",
     "docs/ai-use-log.md",
+    "docs/progress.md",
     "lit/search-log.md",
     "lit/notes/.gitkeep",
     "refs/refs.bib",

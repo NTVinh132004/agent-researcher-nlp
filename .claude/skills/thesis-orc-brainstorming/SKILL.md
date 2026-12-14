@@ -28,7 +28,7 @@ Structured frameworks for discovering the next research idea. This skill provide
 **Do NOT use this skill when**:
 - You already have a well-defined research question and need execution guidance
 - You need help with experimental design or methodology (use domain-specific skills)
-- You want a literature review (use `scientific-skills:literature-review`)
+- You want a literature review (use the `thesis-lit-scout` subagent)
 
 ---
 
@@ -388,4 +388,4 @@ When a researcher asks for help brainstorming research ideas:
 - The researcher makes the final call on which ideas to pursue; the agent facilitates structured thinking
 
 ---
-*Vendored copy for this thesis workspace. Upstream: https://github.com/Orchestra-Research/AI-Research-SKILLs (commit `773a52944ba4`, path `21-research-ideation/brainstorming-research-ideas`), license MIT. Changes by the workspace maintainer on 2026-12-10: skill renamed from `brainstorming-research-ideas` to `thesis-orc-brainstorming`; non-standard frontmatter fields moved under `metadata`. See `.claude/skills/VENDORED.md`.*
+*Vendored copy for this thesis workspace. Upstream: https://github.com/Orchestra-Research/AI-Research-SKILLs (commit `773a52944ba4`, path `21-research-ideation/brainstorming-research-ideas`), license MIT. Changes by the workspace maintainer on 2026-12-10: skill renamed from `brainstorming-research-ideas` to `thesis-orc-brainstorming`; non-standard frontmatter fields moved under `metadata`; on 2026-12-14 the pointer to the non-existent `scientific-skills:literature-review` was changed to `thesis-lit-scout`. See `.claude/skills/VENDORED.md`.*

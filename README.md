@@ -8,7 +8,8 @@ File điều phối duy nhất là [`CLAUDE.md`](CLAUDE.md). Claude đọc file 
 
 1. Mở một phiên Claude Code trong repo này, trên cloud hoặc trên máy.
 2. Gõ `/thesis-workflow`. Skill này đọc trạng thái repo, cho biết bạn đang ở giai đoạn nào, cái gì chặn cổng ra, và 1–3 việc cụ thể tiếp theo.
-3. Cứ hỏi bằng tiếng Việt như bình thường. Bảng định tuyến trong `CLAUDE.md` chọn skill phù hợp, nên bạn không cần nhớ tên skill.
+3. Hỏi "lập kế hoạch giai đoạn này" hoặc "tuần này làm gì". Skill `thesis-plan` chia cổng ra thành task trong [`docs/progress.md`](docs/progress.md), đánh dấu `[~]` khi bắt đầu và `[x]` khi đã có output, và đọc lại file này đầu mỗi phiên.
+4. Cứ hỏi bằng tiếng Việt như bình thường. Bảng định tuyến trong `CLAUDE.md` chọn skill phù hợp, nên bạn không cần nhớ tên skill.
 
 ## Dùng agent ở repo khác (ví dụ `lvts-research`)
 
@@ -29,7 +30,7 @@ Phiên bản nằm ở [`VERSION`](VERSION), thay đổi từng bản ở [`CHAN
 
 | Giai đoạn | Cổng ra (tóm tắt) | Skill chính |
 |---|---|---|
-| 1. Chọn đề tài | `docs/topic-memo.md`, tuyên bố tính mới kèm danh sách tìm kiếm, pilot, ý kiến GVHD | `thesis-orc-brainstorming`, `research-desk:llm-council`, `research-desk:decision-matrix` |
+| 1. Chọn đề tài | `docs/topic-memo.md`, tuyên bố tính mới kèm danh sách tìm kiếm, pilot, ý kiến GVHD | khảo sát bối cảnh bằng `thesis-lit-scout`, `thesis-orc-brainstorming`, `research-desk:llm-council`, pilot, `research-desk:decision-matrix`; ghi vào `docs/topic-candidates.md` |
 | 2. Tổng quan tài liệu | Log tìm kiếm, mỗi mục `refs.bib` được kiểm hai lần, chọn baseline có lý do | subagent `thesis-lit-scout`, `research-desk:research-litnote`, `research-desk:related-work` |
 | 3. Đề cương | Giả thuyết kiểm chứng được, khai báo trước baseline, seed, phép kiểm định, compute; đóng băng `eval/` và `data/splits/` | `thesis-checklist`, `thesis-evals-*`, `thesis-significance` |
 | 4. Thí nghiệm | Seed 42, mỗi cấu hình chạy một lần (quyết định tạm thời), kiểm định theo cặp, bảng sinh từ `exp/runs/`, auditor duyệt | `thesis-orc-*`, `thesis-vi-nlp`, subagent `thesis-exp-auditor` |
@@ -37,9 +38,9 @@ Phiên bản nằm ở [`VERSION`](VERSION), thay đổi từng bản ở [`CHAN
 | 6. Phản biện | Bảng claim–evidence không còn dòng "unsupported" | subagent `thesis-chapter-reviewer`, `research-desk:paper-critique` |
 | 7. Bảo vệ | Kiểm trích dẫn lần cuối, gói tái lập đã thử từ bản clone sạch | `anthropic-skills:pptx` |
 
-Chi tiết từng giai đoạn nằm ở [`.claude/skills/thesis-workflow/SKILL.md`](.claude/skills/thesis-workflow/SKILL.md). Bạn được phép bỏ qua một cổng; Claude sẽ ghi lý do vào `docs/decisions.md` thay vì chặn bạn.
+Mỗi giai đoạn chạy thành task có checkpoint trong `docs/progress.md`; ở các checkpoint của giai đoạn 1, Claude dừng lại chờ bạn chọn. Chi tiết từng giai đoạn nằm ở [`.claude/skills/thesis-workflow/SKILL.md`](.claude/skills/thesis-workflow/SKILL.md). Bạn được phép bỏ qua một cổng; Claude sẽ ghi lý do vào `docs/decisions.md` thay vì chặn bạn.
 
-## Sáu quy tắc nền
+## Bảy quy tắc nền
 
 1. Quy trình là `/thesis-workflow`. Ba plugin `research-superpowers`, `learning-framework`, `product-management` bị tắt trong repo này.
 2. Không trích dẫn theo trí nhớ. Mọi tài liệu tham khảo phải đến từ một lần tra cứu (arXiv, OpenAlex, Semantic Scholar, ACL Anthology) hoặc file bạn đưa.
@@ -47,17 +48,18 @@ Chi tiết từng giai đoạn nằm ở [`.claude/skills/thesis-workflow/SKILL.
 4. Không tinh chỉnh trên tập test. `eval/` và `data/splits/` bị khóa ghi khi có file `FROZEN`.
 5. Ghi lại mọi lần dùng AI tạo nội dung luận văn vào `docs/ai-use-log.md`.
 6. Tuyên bố tính mới, "state of the art" và số liệu công bố đi qua `research-integrity`.
+7. Công việc chạy theo kế hoạch trong `docs/progress.md`: đánh dấu task khi bắt đầu, và chỉ đánh dấu xong khi output đã có trong repo.
 
 ## Cấu trúc thư mục
 
 | Đường dẫn | Nội dung |
 |---|---|
 | `CLAUDE.md` | File điều phối: quy tắc, bảng định tuyến skill |
-| `.claude/skills/` | 4 skill tự viết (`thesis-workflow`, `thesis-checklist`, `thesis-significance`, `thesis-vi-nlp`) và 16 skill vendor từ bên thứ ba |
+| `.claude/skills/` | 5 skill tự viết (`thesis-workflow`, `thesis-plan`, `thesis-checklist`, `thesis-significance`, `thesis-vi-nlp`) và 16 skill vendor từ bên thứ ba |
 | `.claude/agents/` | 3 subagent: `thesis-lit-scout`, `thesis-exp-auditor`, `thesis-chapter-reviewer` |
 | `.claude/settings.json` | Tắt 3 plugin, ẩn bớt mô tả skill ít dùng, đăng ký hook khóa ghi |
 | `.claude/hooks/protect_frozen.py` | Hook chặn sửa `eval/` và `data/splits/` khi đã đóng băng |
-| `docs/` | Topic memo, đề cương, `decisions.md`, `ai-use-log.md` |
+| `docs/` | Topic memo, `topic-candidates.md`, đề cương, `progress.md` (task và checkpoint), `decisions.md`, `ai-use-log.md` |
 | `lit/` | `notes/<bibkey>.md` cho từng bài, `search-log.md` |
 | `refs/refs.bib` | Thư mục tham khảo duy nhất |
 | `exp/configs/`, `exp/runs/` | Cấu hình và kết quả từng lần chạy |
