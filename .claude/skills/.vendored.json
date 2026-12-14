@@ -164,5 +164,23 @@
     "dropped": [
       "agents"
     ]
+  },
+  {
+    "name": "thesis-diary",
+    "upstream_name": "diary",
+    "repo": "https://github.com/rlancemartin/claude-diary",
+    "commit": "af5f652a5c66f23354f64b5a55a39428fb695e55",
+    "path": "commands/diary.md",
+    "license": "MIT",
+    "dropped": []
+  },
+  {
+    "name": "thesis-reflect",
+    "upstream_name": "reflect",
+    "repo": "https://github.com/rlancemartin/claude-diary",
+    "commit": "af5f652a5c66f23354f64b5a55a39428fb695e55",
+    "path": "commands/reflect.md",
+    "license": "MIT",
+    "dropped": []
   }
 ]

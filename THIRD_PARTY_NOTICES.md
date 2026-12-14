@@ -21,3 +21,9 @@ These files were modified: renamed skills, frontmatter fields moved under `metad
 Copyright (c) 2026 awesome-latex-skills contributors
 
 Used in: `.claude/skills/thesis-latex-*`. Source: https://github.com/Calix-L/awesome-latex-skills
+
+## rlancemartin/claude-diary — MIT License
+
+Copyright (c) 2025 rlm
+
+Used in: `.claude/skills/thesis-diary`, `.claude/skills/thesis-reflect`, `.claude/hooks/diary_precompact.sh`. Source: https://github.com/rlancemartin/claude-diary (commit `af5f652a5c66f23354f64b5a55a39428fb695e55`). Modified; see `.claude/skills/VENDORED.md`.

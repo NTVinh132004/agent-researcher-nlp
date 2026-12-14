@@ -18,8 +18,9 @@ What goes where in the target:
   THIRD_PARTY_NOTICES.md and manifest.json.
 - Merged: .claude/settings.json (plugins, skill overrides and the hook are added;
   the target's own keys are kept) and .gitignore (missing lines are appended).
-- Imported: the target's CLAUDE.md gets one line `@.claude/agent/CLAUDE.md`, so
-  the target keeps its own CLAUDE.md for project-specific notes.
+- Imported: the target's CLAUDE.md gets the lines `@.claude/agent/CLAUDE.md` and
+  `@docs/memory/learned-rules.md`, so the target keeps its own CLAUDE.md for
+  project-specific notes and every session loads the rules learned by /thesis-reflect.
 - Scaffolded once (created only if missing, never overwritten): docs/, lit/,
   refs/, exp/, eval/, data/splits/, thesis/ starter files.
 
@@ -43,6 +44,8 @@ SOURCE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENT_DIR = os.path.join(".claude", "agent")
 MANIFEST = os.path.join(AGENT_DIR, "manifest.json")
 IMPORT_LINE = "@.claude/agent/CLAUDE.md"
+# Rules learned by /thesis-reflect; a project file, imported so every session loads it.
+LEARNED_LINE = "@docs/memory/learned-rules.md"
 
 # Folders copied file by file to the same path in the target.
 MANAGED_TREES = [os.path.join(".claude", d) for d in ("skills", "agents", "hooks")]
@@ -58,6 +61,9 @@ SCAFFOLD = [
     "docs/decisions.md",
     "docs/ai-use-log.md",
     "docs/progress.md",
+    "docs/memory/learned-rules.md",
+    "docs/memory/diary/.gitkeep",
+    "docs/memory/reflections/.gitkeep",
     "lit/search-log.md",
     "lit/notes/.gitkeep",
     "refs/refs.bib",
@@ -73,8 +79,10 @@ SKIP_PARTS = {"__pycache__", ".DS_Store"}
 CLAUDE_MD_TEMPLATE = """# {name}
 
 {import_line}
+{learned_line}
 
-The line above loads the thesis agent (rules, skill routing, experiment defaults).
+The first line above loads the thesis agent (rules, skill routing, experiment defaults);
+the second loads the rules learned from past sessions (`/thesis-reflect`).
 It is managed by `agent-researcher-nlp/scripts/install_agent.py`; do not edit
 `.claude/agent/`. Put notes that belong to this project only below.
 
@@ -230,14 +238,15 @@ def install(target, dry_run, force):
     claude_md = os.path.join(target, "CLAUDE.md")
     if not os.path.isfile(claude_md):
         name = os.path.basename(os.path.abspath(target))
-        text = CLAUDE_MD_TEMPLATE.format(name=name, import_line=IMPORT_LINE)
+        text = CLAUDE_MD_TEMPLATE.format(name=name, import_line=IMPORT_LINE, learned_line=LEARNED_LINE)
         plan("add", "CLAUDE.md", lambda t=text: open(claude_md, "w", encoding="utf-8").write(t))
     else:
         with open(claude_md, encoding="utf-8") as f:
             body = f.read()
-        if IMPORT_LINE not in body.split():
-            text = f"{IMPORT_LINE}\n\n{body}"
-            plan("merge", "CLAUDE.md (import line)", lambda t=text: open(claude_md, "w", encoding="utf-8").write(t))
+        missing_imports = [l for l in (IMPORT_LINE, LEARNED_LINE) if l not in body.split()]
+        if missing_imports:
+            text = "\n".join(missing_imports) + f"\n\n{body}"
+            plan("merge", f"CLAUDE.md (+{len(missing_imports)} import line)", lambda t=text: open(claude_md, "w", encoding="utf-8").write(t))
 
     # .gitignore
     gi_target = os.path.join(target, ".gitignore")

@@ -1,6 +1,6 @@
 # Vendored skills
 
-Skills in this folder whose names start with `thesis-orc-`, `thesis-evals-` or `thesis-latex-` are copies of third-party skills. Each is pinned to one upstream commit. Skills named `thesis-workflow`, `thesis-checklist`, `thesis-significance` and `thesis-vi-nlp` are written for this workspace and are not vendored.
+Skills in this folder whose names start with `thesis-orc-`, `thesis-evals-` or `thesis-latex-`, and the skills `thesis-diary` and `thesis-reflect`, are copies of third-party material. Each is pinned to one upstream commit. Skills named `thesis-workflow`, `thesis-checklist`, `thesis-significance` and `thesis-vi-nlp` are written for this workspace and are not vendored.
 
 Machine-readable manifest: `.vendored.json` (upstream repo, commit, path, license, removed files).
 
@@ -11,8 +11,9 @@ Machine-readable manifest: `.vendored.json` (upstream repo, commit, path, licens
 | `thesis-orc-` | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | `773a52944ba4747a18bd4ae9ade53fff041adcbc` (2026-06-15) | MIT | brainstorming-research-ideas, ml-paper-writing, faiss, chroma, qdrant, sentence-transformers, lm-evaluation-harness, dspy |
 | `thesis-evals-` | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b0127c7572ed9e9339937adbfd7240ffeb` (2026-09-24) | Apache-2.0 | evaluate-rag, error-discovery, validate-evaluator, eval-audit, write-judge-prompt |
 | `thesis-latex-` | [Calix-L/awesome-latex-skills](https://github.com/Calix-L/awesome-latex-skills) | `7c29d3cd47d58aee62a271625eb7a79940030732` (2026-10-08) | MIT | latex-rescue, latex-polish, latex-fmt |
+| `thesis-diary`, `thesis-reflect` | [rlancemartin/claude-diary](https://github.com/rlancemartin/claude-diary) | `af5f652a5c66f23354f64b5a55a39428fb695e55` (2025-12-16) | MIT | commands `diary`, `reflect`; hook `pre-compact.sh` → `.claude/hooks/diary_precompact.sh` |
 
-Vendored on 2026-12-10. Each skill folder holds the upstream `LICENSE`.
+Vendored on 2026-12-10 (claude-diary on 2026-12-14). Each skill folder holds the upstream `LICENSE`.
 
 ## Changes made to every vendored skill
 
@@ -26,6 +27,19 @@ Extra changes:
 - `thesis-orc-ml-paper-writing`: kept only `templates/acl` and `templates/README.md`. The aaai2026, colm2025, iclr2026, icml2026 and neurips2025 templates were removed; fetch them from upstream if needed.
 - `thesis-latex-rescue`: line 106 now points to `thesis-latex-polish` and `thesis-latex-fmt`.
 - `thesis-orc-brainstorming` (2026-12-14): the "Do NOT use" list pointed to `scientific-skills:literature-review`, a skill that is not installed here; it now points to the `thesis-lit-scout` subagent.
+
+### claude-diary (2026-12-14)
+
+Upstream ships slash commands, not skills, so the changes differ from the list above:
+
+- `commands/diary.md` → `thesis-diary/SKILL.md`, `commands/reflect.md` → `thesis-reflect/SKILL.md`, with Agent Skills frontmatter and a short "In this workspace" note at the top. The body is upstream's text.
+- Storage moved from `~/.claude/memory/` to `docs/memory/` in the repo: a cloud container loses everything outside the repo.
+- `thesis-reflect` writes rules to `docs/memory/learned-rules.md` (imported by the project `CLAUDE.md`), not `~/.claude/CLAUDE.md`, and only after one batch approval; upstream wrote them automatically. It never edits the orchestrator. Rule sections renamed for thesis work.
+- Bug fix in `thesis-diary`: the JSONL fallback converted `/` to U+2010 (‐) instead of an ASCII hyphen, so the transcript folder was never found.
+- `hooks/pre-compact.sh` → `.claude/hooks/diary_precompact.sh`. Upstream printed `/diary`, but Claude Code uses PreCompact stdout as instructions for the compaction summary, not as a command; the hook now asks the summary to keep diary material and to mention `/thesis-diary` afterwards. Registered in `.claude/settings.json` with matcher `auto`, as upstream's README does.
+- `thesis-reflect` is `name-only` in `skillOverrides` to save skill-description budget; `/thesis-reflect` still works.
+
+Review: the files taken were read line by line (2 commands, the hook, `hooks/README.md`, `plugin.json`); the top-level README was read in part. All upstream files were also grepped for network and exec patterns. No network commands, no credential paths, no `eval`/`exec`, no hidden Unicode. The only paths outside the repo are read-only: the diary's JSONL fallback reads the session transcript under `~/.claude/projects/`.
 
 ## Not taken, on purpose
 

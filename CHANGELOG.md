@@ -8,6 +8,23 @@ Mỗi mục gồm:
 
 Số phiên bản theo [SemVer](https://semver.org/lang/vi/): MAJOR khi quy tắc nền hoặc cấu trúc thư mục đổi theo cách làm repo dùng agent phải sửa tay; MINOR khi thêm skill, subagent, tính năng; PATCH khi sửa lỗi hoặc sửa chữ.
 
+## [0.4.0] - 2026-12-14
+
+### Thêm
+- Skill `thesis-diary` (`/thesis-diary`): ghi nhật ký một phiên vào `docs/memory/diary/YYYY-MM-DD-session-N.md`, không hỏi người dùng gì. Vendor từ rlancemartin/claude-diary (MIT, commit `af5f652`), dựa trên Generative Agents (arXiv 2304.03442).
+- Skill `thesis-reflect` (`/thesis-reflect`): đọc các nhật ký chưa xử lý, tìm mẫu lặp từ 2 phiên trở lên, đề xuất quy tắc ngắn cho `docs/memory/learned-rules.md`, người dùng duyệt gộp một lần. Không bao giờ sửa `CLAUDE.md` của agent.
+- Hook `.claude/hooks/diary_precompact.sh` (PreCompact, `auto`): dặn bản tóm tắt khi nén ngữ cảnh giữ lại tư liệu cho nhật ký.
+- `docs/memory/learned-rules.md`, `docs/memory/diary/`, `docs/memory/reflections/`: file khung, installer tạo nếu chưa có.
+- Mục "Learning across sessions" và dòng định tuyến trong `CLAUDE.md`.
+
+### Đổi
+- `install_agent.py`: thêm dòng `@docs/memory/learned-rules.md` vào `CLAUDE.md` của repo đích cùng dòng nạp agent.
+- `docs/agent-sources.md`: thêm claude-diary và bảng các phương án đã khảo sát rồi loại (ACE, claude-reflect, ARIS meta-optimize, Reflexion/ExpeL/Voyager).
+
+### Ảnh hưởng tới repo dùng agent
+- Chạy lại `install_agent.py`. Installer tạo `docs/memory/` và thêm dòng import vào `CLAUDE.md`; `learned-rules.md` thuộc dự án, không bị ghi đè lần sau.
+- Cuối phiên có việc đáng kể, gõ `/thesis-diary`; vài tuần một lần gõ `/thesis-reflect`.
+
 ## [0.3.0] - 2026-12-14
 
 ### Thêm

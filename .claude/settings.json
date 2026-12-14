@@ -7,7 +7,8 @@
   "skillOverrides": {
     "thesis-orc-chroma": "name-only",
     "thesis-orc-qdrant": "name-only",
-    "thesis-latex-fmt": "name-only"
+    "thesis-latex-fmt": "name-only",
+    "thesis-reflect": "name-only"
   },
   "hooks": {
     "PreToolUse": [
@@ -17,6 +18,17 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_frozen.py\""
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/diary_precompact.sh\""
           }
         ]
       }

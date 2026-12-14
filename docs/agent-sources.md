@@ -1,18 +1,19 @@
 # Nguồn tham khảo khi dựng thesis agent
 
-Tài liệu này liệt kê mọi repo và tài liệu đã dùng hoặc đã cân nhắc khi dựng agent luận văn NLP/LLM/RAG trong repo `agent-researcher-nlp` (agent bản 0.3.0). Nó dành cho người hoặc phiên Claude phát triển agent: biết phần nào lấy từ đâu, ở commit nào, giấy phép gì, phần nào cố ý bỏ, và vì sao.
+Tài liệu này liệt kê mọi repo và tài liệu đã dùng hoặc đã cân nhắc khi dựng agent luận văn NLP/LLM/RAG trong repo `agent-researcher-nlp` (agent bản 0.4.0). Nó dành cho người hoặc phiên Claude phát triển agent: biết phần nào lấy từ đâu, ở commit nào, giấy phép gì, phần nào cố ý bỏ, và vì sao.
 
 Số sao và ngày hoạt động lấy từ khảo sát ngày 25/11/2026 trong `reports/Skill Claude nghiên cứu học thuật.md`; các con số có thể đã thay đổi.
 
 ## 1. Đã vendor (mã nằm trong repo)
 
-Ba repo, mỗi repo ghim ở một commit. Chi tiết từng skill (đường dẫn upstream, file bị bỏ) nằm trong `.claude/skills/.vendored.json`; các thay đổi và bước rà soát bảo mật nằm trong `.claude/skills/VENDORED.md`; giấy phép nằm trong `THIRD_PARTY_NOTICES.md`.
+Bốn repo, mỗi repo ghim ở một commit. Chi tiết từng skill (đường dẫn upstream, file bị bỏ) nằm trong `.claude/skills/.vendored.json`; các thay đổi và bước rà soát bảo mật nằm trong `.claude/skills/VENDORED.md`; giấy phép nằm trong `THIRD_PARTY_NOTICES.md`.
 
 | Repo | Commit | Giấy phép | Skill gốc → tên trong repo |
 |---|---|---|---|
 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | `773a52944ba4747a18bd4ae9ade53fff041adcbc` | MIT | brainstorming-research-ideas → `thesis-orc-brainstorming`; ml-paper-writing → `thesis-orc-ml-paper-writing` (chỉ giữ template ACL); faiss → `thesis-orc-faiss`; chroma → `thesis-orc-chroma`; qdrant-vector-search → `thesis-orc-qdrant`; sentence-transformers → `thesis-orc-sentence-transformers`; evaluating-llms-harness → `thesis-orc-lm-eval`; dspy → `thesis-orc-dspy` |
 | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b0127c7572ed9e9339937adbfd7240ffeb` | Apache-2.0 | evaluate-rag, error-discovery, validate-evaluator, eval-audit, write-judge-prompt → `thesis-evals-*` |
 | [Calix-L/awesome-latex-skills](https://github.com/Calix-L/awesome-latex-skills) | `7c29d3cd47d58aee62a271625eb7a79940030732` | MIT | latex-rescue, latex-polish, latex-fmt → `thesis-latex-*` |
+| [rlancemartin/claude-diary](https://github.com/rlancemartin/claude-diary) (392 sao ngày 14/12/2026) | `af5f652a5c66f23354f64b5a55a39428fb695e55` | MIT | lệnh diary, reflect → `thesis-diary`, `thesis-reflect`; hook pre-compact → `.claude/hooks/diary_precompact.sh`. Dựa trên Generative Agents (Park và cs., UIST 2023, arXiv 2304.03442). Lưu vào `docs/memory/`, quy tắc học được chỉ ghi sau một lần duyệt gộp |
 
 ### Tham khảo ý tưởng, không chép mã
 
@@ -77,6 +78,18 @@ Tắt trong repo qua `enabledPlugins` của `.claude/settings.json`:
 | Galaxy-Dawn/claude-scholar, aiming-lab/AutoResearchClaw | Chưa đọc kỹ; phần hữu ích trùng với những gì đã có |
 | Công cụ cào Google Scholar, libgen-mcp, skill "humanizer" | Bị khóa IP, vi phạm quy định nguồn tài liệu, hoặc trái nghĩa vụ khai báo dùng AI |
 
+### Khảo sát tích luỹ tri thức cho agent (14/12/2026)
+
+Chọn claude-diary (mục 1). Số sao đọc từ trang GitHub, số trích dẫn từ OpenAlex, metadata paper từ arXiv, cùng ngày. Các phương án bị loại:
+
+| Nguồn | Giấy phép | Lý do không dùng |
+|---|---|---|
+| ACE, Agentic Context Engineering (ICLR 2026, arXiv 2510.04618); repo ace-agent/ace `82709de050e1db6e6ef2f07bcb0393560b94992a` | Apache-2.0 | Chạy Reflector và Curator sau mỗi task, nạp cả playbook vào mọi phiên: tốn token với gói Pro; phải tự port prompt sang skill |
+| BayramAnnakov/claude-reflect `b6c42326903af3dd2bf3772b979730a44d8548ca` (2,0k sao) | MIT | Lệnh `/reflect` dài 1.536 dòng, 4 hook chạy mỗi lượt; hàng đợi nằm ở `~/.claude`, mất khi container cloud bị thu hồi; không dựa trên paper |
+| ARIS `/meta-optimize` + `/meta-apply` `676f77f0b4bb0d6e76a9188517f550d60fe4b1e6` | MIT | Cần reviewer Codex chéo mô hình và ít nhất 5 lượt chạy có log; quá nặng cho một người dùng |
+| Reflexion (arXiv 2303.11366), ExpeL (arXiv 2308.10144), Voyager (arXiv 2305.16291) | — | Mã benchmark nghiên cứu, không cắm được vào Claude Code; ý tưởng insight của ExpeL đã có trong ACE |
+| obra/superpowers | MIT | Không có cơ chế tích luỹ bài học giữa các phiên |
+
 ## 7. Chuẩn và phương pháp (không phải repo)
 
 | Tài liệu | Dùng ở |
@@ -93,7 +106,8 @@ Tắt trong repo qua `enabledPlugins` của `.claude/settings.json`:
 - Skill: `thesis-workflow` (kèm `templates/topic-memo.md`, `templates/topic-candidates.md`), `thesis-plan` (kèm `scripts/check_progress.py`), `thesis-checklist`, `thesis-significance` (kèm `scripts/paired_test.py`), `thesis-vi-nlp`.
 - Subagent: `thesis-lit-scout`, `thesis-exp-auditor`, `thesis-chapter-reviewer`.
 - Hook: `.claude/hooks/protect_frozen.py`.
-- `scripts/install_agent.py`, `VERSION`, `CHANGELOG.md`, `RELEASING.md` (bản 0.3.0).
+- `scripts/install_agent.py`, `VERSION`, `CHANGELOG.md`, `RELEASING.md` (bản 0.4.0).
+- `docs/memory/learned-rules.md` (file khung cho `thesis-reflect`).
 
 ## 9. Khi thêm hoặc cập nhật nguồn
 

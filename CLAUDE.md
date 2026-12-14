@@ -37,17 +37,26 @@ This repo is the research workspace for a CS master's thesis on NLP, LLM and RAG
 | Critique a chapter like a reviewer (subagent) | `thesis-chapter-reviewer`, which uses `research-desk:paper-critique` |
 | Architecture decisions, tests, debugging | `engineering:architecture`, `engineering:testing-strategy`, `engineering:debug` |
 | Word/PDF/slides for the faculty or the defence | `anthropic-skills:docx`, `anthropic-skills:pdf`, `anthropic-skills:pptx` |
+| Record a session for later learning / turn diaries into rules | `thesis-diary` (`/thesis-diary`) / `thesis-reflect` (`/thesis-reflect`) |
 
 ## Experiment defaults
 
 - **Seed 42, one run per configuration** (decision of 2026-12-10 in `docs/decisions.md`). Set it everywhere randomness enters: Python `random`, NumPy, PyTorch, `transformers.set_seed`, data shuffling, and the LLM sampling seed where the API supports one. Record it in each `exp/runs/<run-id>/` config.
 - Single-seed results are allowed under this decision; do not flag them as a gate failure. Still run the paired example-level test for main comparisons, and keep the single-seed limitation in the thesis.
 
+## Learning across sessions
+
+Adapted from [claude-diary](https://github.com/rlancemartin/claude-diary), which follows the observation → reflection → retrieval memory of Generative Agents (Park et al., UIST 2023, arXiv 2304.03442).
+
+- **Retrieval:** `docs/memory/learned-rules.md` holds rules learned from past sessions. Repos with the agent installed import it from their `CLAUDE.md`; if it is not already in context, read it at the start of a session. Ground rules above win over a learned rule.
+- **Observation:** `/thesis-diary` writes one entry per session to `docs/memory/diary/` without asking anything. A PreCompact hook asks the compaction summary to keep the diary material.
+- **Reflection:** `/thesis-reflect`, every few weeks, finds patterns seen in 2+ entries and proposes rules; the user approves them once as a batch. Never ask about learning during other work. At a checkpoint stop (rule 7), if no diary entry was written in this session, mention `/thesis-diary` in one line.
+
 ## Folder layout
 
 | Path | Contents |
 |---|---|
-| `docs/` | topic memo, `topic-candidates.md`, proposal, `progress.md` (tasks and checkpoints), `decisions.md` (decisions and gate overrides), `ai-use-log.md` |
+| `docs/` | topic memo, `topic-candidates.md`, proposal, `progress.md` (tasks and checkpoints), `decisions.md` (decisions and gate overrides), `ai-use-log.md`, `memory/` (diary, reflections, `learned-rules.md`) |
 | `lit/notes/` | one note per paper (`<bibkey>.md`); `lit/search-log.md` holds queries, dates, counts and what failed to load |
 | `refs/refs.bib` | the only bibliography; keys come from verified metadata |
 | `exp/configs/`, `exp/runs/` | experiment configs; one folder per run with config, seed, git SHA, metrics JSON and logs |
