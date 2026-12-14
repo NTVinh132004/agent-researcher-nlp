@@ -10,12 +10,14 @@ This repo is the research workspace for a CS master's thesis on NLP, LLM and RAG
 4. **The test set is not for tuning.** Do not tune prompts, hyperparameters or checkpoints on test data. `eval/` and `data/splits/` become read-only once they contain a `FROZEN` file (enforced by a hook). Only the user may unfreeze, and the reason goes in `docs/decisions.md`.
 5. **Log AI use.** Whenever AI generates thesis content (text, code, figures, ideas), add a line to `docs/ai-use-log.md`. This feeds the AI-use disclosure that ACL/IEEE/Elsevier policies require.
 6. **Claims stay inside their evidence.** Novelty claims, "state of the art", and published numbers go through `research-integrity:research-integrity`.
+7. **Work runs from a plan with checkpoints.** Thesis tasks live in `docs/progress.md` (`thesis-plan`). Read it at the start of a session, tick a task when it starts and again only when its output exists, and stop at the checkpoints `thesis-workflow` marks so the user decides.
 
 ## Skill routing
 
 | Need | Use |
 |---|---|
 | Phases, gates, what to do next | `thesis-workflow` |
+| Plan a phase or a week, tick task progress, resume after a break | `thesis-plan` |
 | Gate checklist (ACL Responsible NLP, NeurIPS, REFORMS, AI disclosure) | `thesis-checklist` |
 | Generate and screen topic ideas | `thesis-orc-brainstorming`, then `research-desk:llm-council`, `research-desk:decision-matrix` |
 | Broad background research | `anthropic-skills:deep-research` |
@@ -45,7 +47,7 @@ This repo is the research workspace for a CS master's thesis on NLP, LLM and RAG
 
 | Path | Contents |
 |---|---|
-| `docs/` | topic memo, proposal, `decisions.md` (decisions and gate overrides), `ai-use-log.md` |
+| `docs/` | topic memo, `topic-candidates.md`, proposal, `progress.md` (tasks and checkpoints), `decisions.md` (decisions and gate overrides), `ai-use-log.md` |
 | `lit/notes/` | one note per paper (`<bibkey>.md`); `lit/search-log.md` holds queries, dates, counts and what failed to load |
 | `refs/refs.bib` | the only bibliography; keys come from verified metadata |
 | `exp/configs/`, `exp/runs/` | experiment configs; one folder per run with config, seed, git SHA, metrics JSON and logs |

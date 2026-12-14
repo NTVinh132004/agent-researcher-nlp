@@ -1,6 +1,6 @@
 # Nguồn tham khảo khi dựng thesis agent
 
-Tài liệu này liệt kê mọi repo và tài liệu đã dùng hoặc đã cân nhắc khi dựng agent luận văn NLP/LLM/RAG trong repo `agent-researcher-nlp` (agent bản 0.2.0). Nó dành cho người hoặc phiên Claude phát triển agent: biết phần nào lấy từ đâu, ở commit nào, giấy phép gì, phần nào cố ý bỏ, và vì sao.
+Tài liệu này liệt kê mọi repo và tài liệu đã dùng hoặc đã cân nhắc khi dựng agent luận văn NLP/LLM/RAG trong repo `agent-researcher-nlp` (agent bản 0.3.0). Nó dành cho người hoặc phiên Claude phát triển agent: biết phần nào lấy từ đâu, ở commit nào, giấy phép gì, phần nào cố ý bỏ, và vì sao.
 
 Số sao và ngày hoạt động lấy từ khảo sát ngày 25/11/2026 trong `reports/Skill Claude nghiên cứu học thuật.md`; các con số có thể đã thay đổi.
 
@@ -13,6 +13,15 @@ Ba repo, mỗi repo ghim ở một commit. Chi tiết từng skill (đường d�
 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | `773a52944ba4747a18bd4ae9ade53fff041adcbc` | MIT | brainstorming-research-ideas → `thesis-orc-brainstorming`; ml-paper-writing → `thesis-orc-ml-paper-writing` (chỉ giữ template ACL); faiss → `thesis-orc-faiss`; chroma → `thesis-orc-chroma`; qdrant-vector-search → `thesis-orc-qdrant`; sentence-transformers → `thesis-orc-sentence-transformers`; evaluating-llms-harness → `thesis-orc-lm-eval`; dspy → `thesis-orc-dspy` |
 | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b0127c7572ed9e9339937adbfd7240ffeb` | Apache-2.0 | evaluate-rag, error-discovery, validate-evaluator, eval-audit, write-judge-prompt → `thesis-evals-*` |
 | [Calix-L/awesome-latex-skills](https://github.com/Calix-L/awesome-latex-skills) | `7c29d3cd47d58aee62a271625eb7a79940030732` | MIT | latex-rescue, latex-polish, latex-fmt → `thesis-latex-*` |
+
+### Tham khảo ý tưởng, không chép mã
+
+Đọc qua raw.githubusercontent.com ngày 14/12/2026. Không có file nào được chép vào repo, nên không cần kèm LICENSE; ghi ở đây để ghi công và để lần sau so lại.
+
+| Repo | Commit đã đọc | Giấy phép | Mượn gì, dùng ở đâu |
+|---|---|---|---|
+| [obra/superpowers](https://github.com/obra/superpowers) | `522986dabe61efd8bee711a6ffe30df679cf6195` | MIT | `writing-plans`, `executing-plans`: task nhỏ có output kiểm được, tự rà kế hoạch trước khi đưa người dùng, ledger sống sót qua mất ngữ cảnh, ghi "ruling" thay vì lặng lẽ đổi kế hoạch → `thesis-plan`, `docs/progress.md` |
+| [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) (ARIS) | `6feafd21b230fa8cac0f48470e98218e5c90776a` | MIT | `idea-discovery`: thứ tự khảo sát → sinh ý tưởng → kiểm tính mới → phản biện → pilot, một file báo cáo duy nhất giữ cả ý tưởng bị loại, stage chỉ xong khi có artifact, checkpoint chờ người dùng như `AUTO_PROCEED=false` → Phase 1 của `thesis-workflow`, `templates/topic-candidates.md`, `check_progress.py` |
 
 ## 2. Plugin đồng bộ từ claude.ai (dùng, nhưng không nằm trong repo)
 
@@ -48,7 +57,7 @@ Tắt trong repo qua `enabledPlugins` của `.claude/settings.json`:
 
 | Repo | Giấy phép | Có thể dùng cho |
 |---|---|---|
-| wanshuiyin/Auto-claude-code-research-in-sleep (ARIS) | MIT | `idea-discovery`, `novelty-check`, `citation-audit`. Chỉ dùng với `AUTO_PROCEED=false` |
+| wanshuiyin/Auto-claude-code-research-in-sleep (ARIS) | MIT | `novelty-check`, `citation-audit`. Chỉ dùng với `AUTO_PROCEED=false`. Cấu trúc `idea-discovery` đã được mượn ý (mục 1) |
 | Master-cai/Research-Paper-Writing-Skills | MIT | Viết bài báo tách ra từ luận văn |
 | Spark-To-Paper-Skills/paperjury | MIT | Kiểm tra kỹ trước bảo vệ, tắt auto-patch |
 | Gabberflast/academic-pptx-skill; zouchenzhen/thesis-defense-pptx-skill; Noi1r/beamer-skill | MIT; Apache-2.0; MIT | Slide bảo vệ |
@@ -80,11 +89,11 @@ Tắt trong repo qua `enabledPlugins` của `.claude/settings.json`:
 
 ## 8. Phần tự viết (không có upstream)
 
-- `CLAUDE.md`: orchestrator, 6 quy tắc nền, bảng định tuyến skill.
-- Skill: `thesis-workflow`, `thesis-checklist`, `thesis-significance` (kèm `scripts/paired_test.py`), `thesis-vi-nlp`.
+- `CLAUDE.md`: orchestrator, 7 quy tắc nền, bảng định tuyến skill.
+- Skill: `thesis-workflow` (kèm `templates/topic-memo.md`, `templates/topic-candidates.md`), `thesis-plan` (kèm `scripts/check_progress.py`), `thesis-checklist`, `thesis-significance` (kèm `scripts/paired_test.py`), `thesis-vi-nlp`.
 - Subagent: `thesis-lit-scout`, `thesis-exp-auditor`, `thesis-chapter-reviewer`.
 - Hook: `.claude/hooks/protect_frozen.py`.
-- `scripts/install_agent.py`, `VERSION`, `CHANGELOG.md`, `RELEASING.md` (bản 0.2.0).
+- `scripts/install_agent.py`, `VERSION`, `CHANGELOG.md`, `RELEASING.md` (bản 0.3.0).
 
 ## 9. Khi thêm hoặc cập nhật nguồn
 

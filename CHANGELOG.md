@@ -8,6 +8,27 @@ Mỗi mục gồm:
 
 Số phiên bản theo [SemVer](https://semver.org/lang/vi/): MAJOR khi quy tắc nền hoặc cấu trúc thư mục đổi theo cách làm repo dùng agent phải sửa tay; MINOR khi thêm skill, subagent, tính năng; PATCH khi sửa lỗi hoặc sửa chữ.
 
+## [0.3.0] - 2026-12-14
+
+### Thêm
+- Skill `thesis-plan`: chia cổng ra của giai đoạn hiện tại thành task trong `docs/progress.md` (mỗi task có output và dòng "xong khi"), lập kế hoạch tuần, đánh dấu `[~]` khi bắt đầu, `[x]` chỉ khi output đã có, `[!]` bị chặn, `[-]` bỏ (kèm dòng trong `docs/decisions.md`). Có nhật ký chỉ ghi thêm và quy tắc đọc lại file đầu mỗi phiên.
+- `thesis-plan/scripts/check_progress.py`: liệt kê task theo trạng thái và báo task đánh dấu xong mà file output không tồn tại (thư viện chuẩn, không mạng).
+- `docs/progress.md`: file khung, installer tạo nếu repo đích chưa có.
+- `thesis-workflow/templates/topic-candidates.md` và `templates/topic-memo.md`: mẫu cho giai đoạn 1.
+- Quy tắc nền 7 trong `CLAUDE.md` và dòng định tuyến cho `thesis-plan`.
+
+### Đổi
+- `thesis-workflow` giai đoạn 1: khảo sát bối cảnh bằng `thesis-lit-scout` trước khi brainstorm, rồi shortlist kèm tìm công trình gần nhất, `llm-council`, pilot, `decision-matrix`. Có 3 checkpoint dừng chờ người dùng. Mọi ứng viên, kể cả bị loại, ghi trong `docs/topic-candidates.md`.
+- `thesis-workflow`: đọc `docs/progress.md` khi xác định giai đoạn; mục mới "Planning and checkpoints".
+- `docs/agent-sources.md`: thêm obra/superpowers và ARIS ở dạng tham khảo ý tưởng, ghim commit đã đọc.
+
+### Sửa lỗi
+- `thesis-orc-brainstorming` trỏ tới `scientific-skills:literature-review` (không tồn tại); nay trỏ tới `thesis-lit-scout`. Ghi trong `VENDORED.md`.
+
+### Ảnh hưởng tới repo dùng agent
+- Chạy lại `install_agent.py`. Installer tạo `docs/progress.md` nếu chưa có; file này thuộc dự án, không bị ghi đè lần sau.
+- Nếu dự án đang ở giữa một giai đoạn, nhờ Claude "lập kế hoạch giai đoạn này" để chuyển việc đang làm vào `docs/progress.md`.
+
 ## [0.2.0] - 2026-12-11
 
 ### Thêm

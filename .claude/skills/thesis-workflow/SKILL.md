@@ -22,16 +22,24 @@ Read the workspace state before advising. The files tell you the phase better th
 | Full draft exists | 6. Review |
 | Defence date set | 7. Defence |
 
-Also read `docs/decisions.md`. It records the decisions already made and any gate overrides. Then tell the user, in Vietnamese: the current phase, what is done, what blocks the gate, and the next 1–3 concrete actions.
+Also read `docs/decisions.md`, which records the decisions already made and any gate overrides, and `docs/progress.md`, which records the tasks of each phase and which are done (`thesis-plan`). Then tell the user, in Vietnamese: the current phase, what is done, what blocks the gate, and the next 1–3 concrete actions.
+
+## Planning and checkpoints
+
+Every phase is run as tasks in `docs/progress.md`, kept by the `thesis-plan` skill:
+- When a phase starts and has no tasks yet, make its plan with `thesis-plan`: the gate below becomes tasks, each with an output and a "done when" line.
+- Tick a task `[~]` when work on it starts and `[x]` only when its output exists. Never tick in a batch afterwards.
+- The checkpoints marked **Checkpoint** below stop and wait for the user: show what was found, ask the question, and end the turn. Do not choose for the user and continue.
 
 ## The phases
 
-### 1. Topic: widen with AI, narrow with pilots and the advisor
-- **Do:**
-  - Generate 10–20 candidate topics with `thesis-orc-brainstorming`.
-  - Stress-test the top 3 with `research-desk:llm-council`.
-  - Choose with `research-desk:decision-matrix`, using criteria the user sets: fit with the advisor, data availability, compute, novelty risk, and the timeline.
-  - For background, use `anthropic-skills:deep-research`.
+### 1. Topic: survey first, widen with AI, narrow with pilots and the advisor
+- **Do**, in this order. Keep everything in `docs/topic-candidates.md` (template: `templates/topic-candidates.md` in this skill's folder), including dropped candidates with the reason.
+  1. **Landscape survey.** Ask the user for the broad area and any constraints (advisor's field, data they can access, language). Run a light search with the `thesis-lit-scout` subagent (log every query in `lit/search-log.md`) and `anthropic-skills:deep-research` for background. Summarise sub-directions, open problems the papers state, and available datasets in §1 of the candidates file. **Checkpoint:** does the scope match what the user wants, or should it be narrowed?
+  2. **Generate** 10–20 candidates with `thesis-orc-brainstorming`, grounded in the landscape. One research question per candidate, plus data and compute needs (§2).
+  3. **Shortlist and check prior work.** For the top 3–5, run targeted searches through `thesis-lit-scout` and record the closest work found (§3). Drop a candidate for lack of novelty only when a named paper already does it. Then stress-test the top 3 with `research-desk:llm-council` (§4). **Checkpoint:** which candidates go to a pilot?
+  4. **Pilot** 1–2 candidates on a small slice of data. Each pilot is a run in `exp/runs/` with seed 42 (§5). A candidate that cannot be piloted gets a written reason.
+  5. **Choose** with `research-desk:decision-matrix`, using criteria the user sets: fit with the advisor, data availability, compute, novelty risk, and the timeline (§6). **Checkpoint:** the user picks; then write `docs/topic-memo.md` from `templates/topic-memo.md` in this skill's folder.
 - **Why pilots decide:** in published studies, LLM-rated "novel" ideas lost to human ideas once they were actually executed. Rank ideas by a small pilot, not by an LLM's opinion.
 - **Gate:**
   - A 1–2 page `docs/topic-memo.md` with the problem, motivation, the research question, and why it is feasible.

@@ -25,6 +25,7 @@ Extra changes:
 
 - `thesis-orc-ml-paper-writing`: kept only `templates/acl` and `templates/README.md`. The aaai2026, colm2025, iclr2026, icml2026 and neurips2025 templates were removed; fetch them from upstream if needed.
 - `thesis-latex-rescue`: line 106 now points to `thesis-latex-polish` and `thesis-latex-fmt`.
+- `thesis-orc-brainstorming` (2026-12-14): the "Do NOT use" list pointed to `scientific-skills:literature-review`, a skill that is not installed here; it now points to the `thesis-lit-scout` subagent.
 
 ## Not taken, on purpose
 
